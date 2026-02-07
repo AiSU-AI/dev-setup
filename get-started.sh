@@ -107,7 +107,7 @@ install_xcode_cli() {
 
     echo ""
     echo "Press Enter once the Xcode CLI tools installation completes..."
-    read -r
+    read -r < /dev/tty
 }
 
 install_linux_packages() {
@@ -174,7 +174,7 @@ authenticate_github() {
     echo "You need to authenticate with GitHub to access the private repo."
     echo "A browser window will open - log in and authorize the GitHub CLI."
     echo ""
-    read -p "Press Enter to continue..."
+    read -p "Press Enter to continue..." < /dev/tty
 
     gh auth login --web --git-protocol https
 
@@ -265,7 +265,7 @@ main() {
     echo "  3. Authenticate with GitHub (browser-based)"
     echo "  4. Clone team config and set up dev tools"
     echo ""
-    read -p "Continue? [Y/n] " -n 1 -r
+    read -p "Continue? [Y/n] " -n 1 -r < /dev/tty
     echo
 
     if [[ $REPLY =~ ^[Nn]$ ]]; then
