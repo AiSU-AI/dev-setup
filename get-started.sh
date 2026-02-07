@@ -166,6 +166,8 @@ install_gh_cli() {
 authenticate_github() {
     if gh auth status &>/dev/null 2>&1; then
         info "Already authenticated with GitHub"
+        # Ensure git is configured to use gh credentials
+        gh auth setup-git
         return 0
     fi
 
@@ -182,6 +184,9 @@ authenticate_github() {
         error "GitHub authentication failed"
         exit 1
     fi
+
+    # Configure git to use gh as credential helper
+    gh auth setup-git
 
     info "Successfully authenticated with GitHub!"
 }
